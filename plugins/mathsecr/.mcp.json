@@ -3,9 +3,6 @@
     "api": {
       "type": "http",
       "url": "https://mcp.mathsecr.com/mcp",
-      "headers": {
-        "X-Mathsecr-Write-Mode": "${user_config.write_mode}"
-      },
       "timeout": 120000
     }
   }
