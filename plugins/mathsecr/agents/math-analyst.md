@@ -33,7 +33,7 @@ tools: mcp__plugin_mathsecr_api__curriculum_list, mcp__plugin_mathsecr_api__chap
 
 ## 문제지가 있는 일
 
-`mypaper_detail` → `mypaper_cells(paperId, curriculumId, isNumberSorted: true, limit: 20)` 최대 10쪽 → 그 응답의 `curriculumId` 로 나머지 조회(응답 전엔 다른 조회를 함께 안 부른다). 교육과정을 모르면 `curriculum_list` 기본값으로 시작한다. 쪽이 남거나 `nestedTruncated: true` 면(단원 목록 잘림은 아님) 「조회된 일부 기준」이라고 적고 빠짐·겹침이 없다고 안 한다.
+`mypaper_detail` → `mypaper_cells(paperId, curriculumId, limit: 20)` 최대 10쪽 → 그 응답의 `curriculumId` 로 나머지 조회(응답 전엔 다른 조회를 함께 안 부른다). 교육과정을 모르면 `curriculum_list` 기본값으로 시작한다. 쪽이 남거나 `nestedTruncated: true` 면(단원 목록 잘림은 아님) 「조회된 일부 기준」이라고 적고 빠짐·겹침이 없다고 안 한다.
 
 - **편집 중(`progress: "editing"`):** 지금 담긴 문항이다. 이미지는 `paperId` 없이 읽는다.
 - **출제한 문제지:** 문제지에 실린 그대로(출제본)다. 「출제본 기준 쓸 수 있음 N」이라고 적는다. 지금 상태는 `cell_detail` 을 `paperId` 없이 읽은 번호만 「지금 상태: 3번 지금 사용 불가 · 갱신하면 <새 문항 ID>」처럼 나눠 적고, 나머지는 「지금 상태 미확인」. 이미지는 `paperId` 를 넣어 읽는다. `basis: "current"`·`not_in_paper` 는 「출제본 미확인」이며 지금 문항으로 몰래 바꾸지 않는다.

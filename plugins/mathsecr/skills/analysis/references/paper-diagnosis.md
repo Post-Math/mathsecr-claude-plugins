@@ -5,7 +5,7 @@
 ## 순서
 
 1. 번호가 없으면 `mypaper_list(searchMode: "title", keyword, limit: 10)` 한 쪽. 후보가 여럿이면 고르게 하고 멈춘다. `mypaper_detail(paperId)` 로 진행과 문항 수를 읽는다. 문제지 도구의 오류는 스킬의 「문제지를 읽지 못했을 때」대로 한다.
-2. `mypaper_cells(paperId, curriculumId, isNumberSorted: true, limit: 20)`. 교육과정을 모르면 `curriculum_list` 의 기본값으로 시작하고, 응답의 `curriculumId` 를 이후 모든 조회(`chapter_tree`·`similar_cells`·`cell_detail`)에 쓴다. 사용자가 말한 교육과정과 다르면 응답 값으로 끝까지 하고 알린다. 최대 10쪽, 다음 쪽은 처음 부른 값(교육과정 포함)을 바꾸지 않고 `cursor` 만 더한다.
+2. `mypaper_cells(paperId, curriculumId, limit: 20)`. 교육과정을 모르면 `curriculum_list` 의 기본값으로 시작하고, 응답의 `curriculumId` 를 이후 모든 조회(`chapter_tree`·`similar_cells`·`cell_detail`)에 쓴다. 사용자가 말한 교육과정과 다르면 응답 값으로 끝까지 하고 알린다. 최대 10쪽, 다음 쪽은 처음 부른 값(교육과정 포함)을 바꾸지 않고 `cursor` 만 더한다.
    - 편집 중(`progress: "editing"`)이면 지금 담긴 문항이다. 출제본·바뀐 문항 단계(6)는 건너뛴다.
    - 문항 없이 잠긴 문제지면 3·5·6·7 을 건너뛰고 아래 「짧은 답」으로 끝낸다.
 3. 단원: 문항의 `chapters` 로 단원별 문항 수를 센다. 빠진 단원은 사용자가 준 범위로 `chapter_tree(<2의 응답 curriculumId>, keyword, depth: 4)` 최대 2회를 불러 견준다. 범위를 주지 않았으면 「조회한 단원 범위」라고 밝힌다. 문항 단원이 4단계 트리에 없으면 그 부모 제목으로 `depth: 5` 1회. 맞는지 모르는 단원은 확인 못 함으로 둔다.
