@@ -24,7 +24,7 @@ allowed-tools: Read(/${CLAUDE_SKILL_DIR}/references/**), mcp__plugin_mathsecr_ap
 | 교체·대체 문항 추천 | [replacement-recommend.md](references/replacement-recommend.md) |
 | 새로 만든 문제의 난이도, 목표 난이도에 맞는지 | [difficulty-estimate.md](references/difficulty-estimate.md) |
 
-한 문항의 조건·풀이 부담만 물으면 레시피 없이 `cell_detail` 1회 뒤 이미지(조건은 문제, 풀이 부담은 해설)를 읽고, 읽지 못하면 저장된 난이도·단원을 적는다(그 값으로 부담이 크다·작다고 하지 않는다). 레시피·에이전트 얘기는 답에 안 쓴다. 수학비서 문항보다 쉬운·어려운 문항을 찾는 요청은 `questions` 스킬로 한다. 받은 비교 결과로 판정만 물으면 도구 없이 레시피의 규칙으로 답한다.
+한 문항의 조건·풀이 부담만 물으면 레시피 없이 `cell_detail` 1회 뒤 이미지(조건은 문제, 풀이 부담은 해설)를 읽고, 읽지 못하면 저장된 난이도·단원을 적는다(그 값으로 부담이 크다·작다고 하지 않는다). 레시피·에이전트 얘기는 안 쓴다. 더 쉬운·어려운 문항 찾기는 `questions` 스킬로 한다. 받은 비교 결과의 판정만 물으면 도구 없이 레시피 규칙으로 답한다.
 
 ## 문제지가 있는 분석
 
@@ -64,7 +64,7 @@ allowed-tools: Read(/${CLAUDE_SKILL_DIR}/references/**), mcp__plugin_mathsecr_ap
 
 ## 직접 할지, 맡길지
 
-기본은 직접 한다(새 문제 난이도 추정은 늘 직접). Claude Code 에서 진단·비교·추천이 길어질 때만 `math-analyst` 에 번호, 교육과정, 원하는 결과, 쓴 이미지·남은 장수를 600바이트 안쪽으로 준다. 결과는 레시피의 답 틀로 옮기고, 끝내지 못하면 범위를 줄여 직접 한다.
+기본은 직접 한다(새 문제 난이도 추정과 이미 읽은 문제지의 교체 추천은 늘 직접). Claude Code 에서 진단·비교·추천이 길어질 때만 `math-analyst` 에 번호, 교육과정, 원하는 결과, 쓴 이미지·남은 장수를 600바이트 안쪽으로 준다. 결과는 레시피 답 틀로 옮기고, 끝내지 못하면 범위를 줄여 직접 한다.
 
 ## 레시피를 읽지 못했을 때
 
@@ -85,4 +85,4 @@ allowed-tools: Read(/${CLAUDE_SKILL_DIR}/references/**), mcp__plugin_mathsecr_ap
 
 - 읽고 추천하는 데까지만 한다. 바꿔 달라고 하면 `paper-edit` 스킬로 잇는다(출제한 문제지는 복사본을 만들어 고친다). 쓰기가 꺼져 있으면(`mypaper_cells_pick` 이 도구 목록에 없음) 수학비서 웹을 안내한다.
 - 학생 이름·답안·성적은 묻거나 다루지 않는다.
-- 「입력 형식」이나 응답 형식 오류, 로그인 오류는 되풀이하지 않고 `/mathsecr:status` 로 다시 연결하게 한다. 하루 한도에 닿으면 멈추고 한 데까지 알린다.
+- 「입력 형식」이나 응답 형식 오류, 로그인 오류는 되풀이하지 않고 `/mathsecr:status` 로 다시 연결하게 한다. 한도에 닿으면 멈추고 한 데까지 알린다.
