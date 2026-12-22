@@ -60,4 +60,4 @@ allowed-tools: mcp__plugin_mathsecr_api__mycontent_list, mcp__plugin_mathsecr_ap
 | `wrong_kind` | 이 종류에는 넣을 수 없는 내용입니다 |
 | `failed` | 붙이지 못했습니다(다시 부르기 전에 목록으로 확인) |
 
-「오늘 할 수 있는 작업량을 다 썼습니다」면 멈추고 끝낸 데까지 알린다. 「입력 형식」 오류면 되풀이하지 않고 `/mathsecr:status` 로 다시 연결하게 한다. 문항을 담거나 배점을 넣는 일은 paper-edit 스킬이 한다.
+하루·주 한도 문구면 멈추고 끝낸 데까지 알린다. 「입력 형식」 오류면 되풀이하지 않고 `/mathsecr:status` 로 다시 연결하게 한다. 문항을 담거나 배점을 넣는 일은 paper-edit 스킬이 한다.
