@@ -1,7 +1,7 @@
 ---
 name: mydb
-description: 나만의 DB 를 찾아 상태와 구성을 본다. "내 DB 목록 보여줘", "DB 다 만들어졌어?", "이 DB 난이도 분포 어때?", "몇 쪽에 무슨 단원 나와?", "DB 배점 알려줘", "상품권 몇 장 남았어?", "이 DB 3번 문항 보여줘"처럼 DB 를 보거나 DB 문항을 읽을 때 쓴다.
-allowed-tools: mcp__plugin_mathsecr_api__mydb_count, mcp__plugin_mathsecr_api__mydb_list, mcp__plugin_mathsecr_api__mydb_detail, mcp__plugin_mathsecr_api__mydb_cells, mcp__plugin_mathsecr_api__mydb_scores, mcp__plugin_mathsecr_api__mydb_purchasable, mcp__plugin_mathsecr_api__question_quota, mcp__plugin_mathsecr_api__voucher_status, mcp__plugin_mathsecr_api__curriculum_list, mcp__plugin_mathsecr_api__chapter_tree, mcp__plugin_mathsecr_api__folder_list, mcp__plugin_mathsecr_api__cell_detail, mcp__plugin_mathsecr_api__cell_image, mcp__plugin_mathsecr_api__cell_image_link
+description: 나만의 DB 를 찾아 상태와 구성을 본다. "내 DB 목록 보여줘", "DB 다 만들어졌어?", "이 DB 난이도 분포 어때?", "몇 쪽에 무슨 단원 나와?", "DB 배점 알려줘", "상품권 몇 장 남았어?", "이 DB 3번 문항 보여줘", "내가 올린 DB 정답표 만들어줘"처럼 DB 를 보거나 DB 문항을 읽을 때 쓴다.
+allowed-tools: mcp__plugin_mathsecr_api__mydb_count, mcp__plugin_mathsecr_api__mydb_list, mcp__plugin_mathsecr_api__mydb_detail, mcp__plugin_mathsecr_api__mydb_cells, mcp__plugin_mathsecr_api__mydb_answers, mcp__plugin_mathsecr_api__mydb_scores, mcp__plugin_mathsecr_api__mydb_purchasable, mcp__plugin_mathsecr_api__question_quota, mcp__plugin_mathsecr_api__voucher_status, mcp__plugin_mathsecr_api__curriculum_list, mcp__plugin_mathsecr_api__chapter_tree, mcp__plugin_mathsecr_api__folder_list, mcp__plugin_mathsecr_api__cell_detail, mcp__plugin_mathsecr_api__cell_image, mcp__plugin_mathsecr_api__cell_image_link
 ---
 
 ## 먼저 지킬 것
@@ -37,6 +37,13 @@ allowed-tools: mcp__plugin_mathsecr_api__mydb_count, mcp__plugin_mathsecr_api__m
 - "보여줘"는 보기 링크(`cell_image_link`, `cellIds` 최대 10개), "읽어줘"는 `cell_image`. 단원·난이도·유형(태그)·배점·상태는 이미지 없이 답하고, "비교해줘"는 `analysis` 스킬로 한다. 링크는 받은 주소·만료 시각·볼 수 있는 횟수를 그대로 전하고 직접 열지 않는다.
 - 이미지는 하나씩 차례로, 한 요청에 4장까지. 더 필요하면 읽은 데까지 답하고 묻는다. `budgetRemainingToday` 가 모자라면 멈춘다. 거절되거나 실패했거나 오늘 몫을 다 쓴 부분, 그림이 오지 않은 부분은 다시 부르지 않고 "읽지 못함"으로 알린 뒤 보기 링크를 권한다.
 - 문항을 설명할 때는 단원, 묻는 것, 조건의 형태, 답 형식까지만 말한다. 풀이 순서·쓸 공식·중간값·정답은 청할 때만.
+
+## 정답 보기
+
+- 정답 값은 **선생님이 직접 올린 DB** 에서만 `mydb_answers` 로 읽는다(쪽·문항 번호별, 교재처럼 목차 번호가 오면 목차·문항 번호로 적는다, 한 번에 20문항, 다음은 `nextCursor`). 정답표·검산·정답 유형 확인처럼 청한 일에 필요한 번호만 읽는다. 직접 올린 DB 의 정답표는 「5~10개로 좁힌다」의 예외라 청한 쪽·범위를 끝까지 읽는다(200문항이 넘으면 먼저 범위를 묻는다). 옮겨 적지 않는다는 규칙은 문항·해설 내용에 대한 것이다.
+- 구매·공유받은 DB, 수학비서·문제은행 문항, 문제지에 담긴 다른 문항의 정답 값은 받을 수 없다. "직접 올린 DB 의 정답만 볼 수 있어요" 라고 한 줄 알리고, 선생님이 직접 확인하도록 그 번호의 보기 링크를 만들어 드릴지 묻는다. 해설 이미지를 Claude 가 읽어 정답을 옮겨 주거나, 풀어서 채우거나, 다른 도구로 맞혀 보지 않는다.
+- 이 도구가 거절하면 같은 DB 로 다시 부르지 않는다.
+- 결과 표 제목은 「수학비서에 저장된 정답」이다. 여러 값은 쉼표로, 수식은 받은 그대로 적고, 비어 있으면 "정답 없음". 학생에게 그대로 내보내기 전에 선생님이 확인하라고 한 줄 덧붙인다.
 
 ## 이어서 할 일
 

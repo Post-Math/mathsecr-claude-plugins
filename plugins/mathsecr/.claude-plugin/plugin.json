@@ -18,7 +18,7 @@
     "write_mode": {
       "type": "string",
       "title": "쓰기 모드",
-      "description": "off: 읽기만 한다(기본). ask: 바꾸기 전에 매번 물어본다. auto: 묻지 않고 바꾼다(출제와 메모·링크 지우기는 항상 묻는다). 바꾼 뒤 /mcp에서 다시 연결해야 반영된다.",
+      "description": "off: 읽기만 한다(기본). ask: 바꾸기 전에 매번 물어본다. auto: 묻지 않고 바꾼다(출제, 메모·링크 지우기, 학생에게 보이는 메모·링크는 묻는다). 바꾼 뒤 /mcp에서 다시 연결해야 반영된다.",
       "default": "off",
       "options": [
         "off",

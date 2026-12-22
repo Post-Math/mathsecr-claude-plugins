@@ -5,10 +5,10 @@
 ## 순서
 
 1. 번호가 없으면 `mypaper_list(searchMode: "title", keyword, limit: 10)` 한 쪽. 후보가 여럿이면 고르게 하고 멈춘다. `mypaper_detail(paperId)` 로 진행과 문항 수를 읽는다. 문제지 도구의 오류는 스킬의 「문제지를 읽지 못했을 때」대로 한다.
-2. `mypaper_cells(paperId, curriculumId, isNumberSorted: true, limit: 20)`. 교육과정을 모르면 `curriculum_list` 의 기본값으로 시작하고, 응답의 `curriculumId` 를 이후 조회에 쓴다(요청과 다르면 알린다). 최대 10쪽, 다음 쪽은 처음 부른 값(교육과정 포함)을 바꾸지 않고 `cursor` 만 더한다.
+2. `mypaper_cells(paperId, curriculumId, isNumberSorted: true, limit: 20)`. 교육과정을 모르면 `curriculum_list` 의 기본값으로 시작하고, 응답의 `curriculumId` 를 이후 모든 조회(`chapter_tree`·`similar_cells`·`cell_detail`)에 쓴다. 사용자가 말한 교육과정과 다르면 응답 값으로 끝까지 하고 알린다. 최대 10쪽, 다음 쪽은 처음 부른 값(교육과정 포함)을 바꾸지 않고 `cursor` 만 더한다.
    - 편집 중(`progress: "editing"`)이면 지금 담긴 문항이다. 출제본·바뀐 문항 단계(6)는 건너뛴다.
    - 문항 없이 잠긴 문제지면 3·5·6·7 을 건너뛰고 아래 「짧은 답」으로 끝낸다.
-3. 단원: 문항의 `chapters` 로 단원별 문항 수를 센다. 빠진 단원은 사용자가 준 범위로 `chapter_tree(curriculumId, keyword, depth: 4)` 최대 2회를 불러 견준다. 범위를 주지 않았으면 「조회한 단원 범위」라고 밝힌다. 문항 단원이 4단계 트리에 없으면 그 부모 제목으로 `depth: 5` 1회. 맞는지 모르는 단원은 확인 못 함으로 둔다.
+3. 단원: 문항의 `chapters` 로 단원별 문항 수를 센다. 빠진 단원은 사용자가 준 범위로 `chapter_tree(<2의 응답 curriculumId>, keyword, depth: 4)` 최대 2회를 불러 견준다. 범위를 주지 않았으면 「조회한 단원 범위」라고 밝힌다. 문항 단원이 4단계 트리에 없으면 그 부모 제목으로 `depth: 5` 1회. 맞는지 모르는 단원은 확인 못 함으로 둔다.
 4. 배점: `mypaper_scores(paperId)` 1회. `questionNumber` 로 맞추고, 번호가 겹치거나 빠지면 순서로 억지로 잇지 않는다. `null` 은 미설정, 0 은 0점이다. 합계는 `scoreSum` 을 쓰고(없을 때만 직접 더한다), 난이도가 같은데 배점이 다른 번호를 찾는다.
 5. 난이도·유형: `answerMetadata` 의 `difficulty.mathSecr` 와 `type` 을 센다. 선생님이 매긴 `member` 값은 섞지 않고 따로 적는다. 값이 여럿이거나 없는 문항은 「복수·미상」으로 세고 분모를 밝힌다. 같은 문항이 두 번호에 있으면 사실로 적고 번호별로 센다.
    - 비슷한 문항: 같은 단원·난이도에 몰린 문항 가운데 태그가 가장 많이 겹치는 것부터 최대 2개에 `similar_cells(cellId, curriculumId, relationType: "5depth", limit: 10)` 한 쪽씩. `currentPaperId` 는 넣지 않는다(이 문제지 문항이 결과에서 빠진다). 결과에 나온 짝만 비슷하다고 하고, 확인하지 않은 짝은 확인 못 함이다. 비슷하다고 나온 짝도 「비슷한 문항」일 뿐이다. 같은 문제가 두 번 들어갔다거나 중복이라고 하지 않는다.

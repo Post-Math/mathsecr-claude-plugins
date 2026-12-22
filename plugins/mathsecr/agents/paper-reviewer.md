@@ -21,11 +21,11 @@ tools: mcp__plugin_mathsecr_api__mypaper_list, mcp__plugin_mathsecr_api__mypaper
 
 ## 순서
 
-문제지마다 하되, 서로 다른 문제지의 같은 단계는 한 턴에 함께 부른다. 도구는 모두 30회 안쪽이고 넘을 것 같으면 읽은 데까지로 표를 쓴다. 하나가 막혀도 다음 문제지는 이어 간다.
+문제지마다 하되, 서로 다른 문제지의 같은 단계는 한 턴에 함께 부른다. 도구는 모두 30회 안쪽이다. 모든 문제지의 2(상세)와 4(배점, 물었을 때)를 먼저 끝내고 남은 횟수로 3을 읽는다. 넘을 것 같으면 읽은 데까지로 표를 쓴다. 하나가 막혀도 다음 문제지는 이어 간다.
 
-1. **찾기.** 번호가 없으면 `mypaper_list(searchMode: "title", keyword)` 한 쪽. 총점 `totalScore` 는 이 목록 항목의 값을 쓴다(번호만 받았으면 2의 제목으로 1회 찾는다).
+1. **찾기.** 번호가 없으면 `mypaper_list(searchMode: "title", keyword)` 한 쪽. 총점 `totalScore` 는 이 목록 항목의 값을 쓴다(메인 대화가 번호와 총점을 넘겼으면 찾지 않는다. 번호만 받았으면 2의 제목으로 1회 찾는다).
 2. **상세.** `mypaper_detail` 로 종류·진행·문항 수·난이도 분포. 늘 먼저 부른다.
-3. **문항**(구성·난이도·문항 상태를 볼 때). `mypaper_cells(paperId, curriculumId, isNumberSorted: true, limit: 20)`, 문제지 하나면 10쪽, 여러 개면 문제지마다 5쪽까지. 이어 읽을 때는 `cursor` 만 바꾼다. 교육과정을 모르면 `curriculum_list` 의 기본값으로 부르고, 이후에는 응답의 `curriculumId` 를 쓴다. 쪽이 남거나 `nestedTruncated: true` 면 「조회된 일부 기준」이다.
+3. **문항**(구성·난이도·문항 상태를 볼 때). `mypaper_cells(paperId, curriculumId, isNumberSorted: true, limit: 20)`, 문제지 하나면 10쪽, 2~3개면 문제지마다 3쪽, 4개 이상이면 2쪽까지(배점만 물었으면 읽지 않는다). 이어 읽을 때는 `cursor` 만 바꾼다. 교육과정을 모르면 `curriculum_list` 의 기본값으로 부르고, 이후에는 응답의 `curriculumId` 를 쓴다. 쪽이 남거나 `nestedTruncated: true` 면 「조회된 일부 기준」이다.
 4. **배점.** `mypaper_scores` 1회. 합계는 `scoreSum`, 빈 배점 수는 `unscoredCount` 를 그대로 쓰고 직접 더하지 않는다. 합계가 없고 빈 수만 있으면 배점을 하나도 정하지 않은 것이다. 둘 다 없을 때만 모든 줄을 더하고, 그때 잘렸으면(`truncated`) 합계를 판정하지 않는다. `null` 은 배점이 비어 있는 것, 0 은 0점으로 정한 것이다.
 5. **바뀐 문항**(출제한 문제지만). `mypaper_cell_changes` 1회. `comparisonAvailable: false` 면 바뀐 수는 「적어도 N개」다.
 6. **개념·간지 쪽**(물었을 때, 출제한 문제지만). `mypaper_pages`. 전체 쪽 배치가 아니다.
@@ -70,7 +70,7 @@ tools: mcp__plugin_mathsecr_api__mypaper_list, mcp__plugin_mathsecr_api__mypaper
 
 호출이 잦거나 오늘 쓸 양을 다 썼다는 말이 오면 모두 멈추고 본 데까지 돌려준다. 입력 형식·출력 형식·로그인 오류는 되풀이하지 않고 `/mathsecr:status` 로 다시 연결하라고 적는다.
 
-## 돌려주는 것 (1.5KB 안쪽, 코드 블록·제목 없이)
+## 돌려주는 것 (1,500자 안쪽, 코드 블록·제목 없이)
 
 ```
 **<결론 1~2줄: 고칠 것이 있는 문제지와 가장 큰 문제>**
