@@ -1,6 +1,6 @@
 ---
 name: questions
-description: 수학비서에서 문항을 찾고 보여 준다. "이차함수 문제 찾아줘", "비슷한 문제", "숫자만 바꾼 문제", "몇 개나 있어?", "이 문제 보여줘", "읽어줘", "쉬운 순서로", "이것보다 어려운 문제", "이 단원 자료 정리해줘" 같은 말에 쓴다. 문제지에 담거나 만드는 일은 paper-edit, 비교·난이도 추정은 analysis.
+description: 수학비서에서 문항을 찾고 보여 준다. "이차함수 문제 찾아줘", "비슷한 문제", "숫자만 바꾼 문제", "몇 개나 있어?", "이 문제 보여줘", "읽어줘", "쉬운 순서로", "이것보다 어려운 문제", "이 단원 자료 정리해줘" 같은 말에 쓴다. 문제지에 담기·만들기·넣을 문항 추천은 paper-edit, 비교·난이도 추정은 analysis.
 allowed-tools: Read(/${CLAUDE_SKILL_DIR}/references/**), mcp__plugin_mathsecr_api__curriculum_list, mcp__plugin_mathsecr_api__chapter_tree, mcp__plugin_mathsecr_api__cell_tag_search, mcp__plugin_mathsecr_api__cell_search, mcp__plugin_mathsecr_api__cell_count, mcp__plugin_mathsecr_api__cell_detail, mcp__plugin_mathsecr_api__similar_search_setting, mcp__plugin_mathsecr_api__similar_cells, mcp__plugin_mathsecr_api__question_quota, mcp__plugin_mathsecr_api__cell_image_link, mcp__plugin_mathsecr_api__cell_image, mcp__plugin_mathsecr_api__mydb_list, mcp__plugin_mathsecr_api__whoami
 ---
 
@@ -29,7 +29,7 @@ allowed-tools: Read(/${CLAUDE_SKILL_DIR}/references/**), mcp__plugin_mathsecr_ap
 
 ## 문항 보기·읽기
 
-- **이미지는 마지막이다.** 찾기·고르기·비교·추천은 단원·난이도·정답 유형·태그·관계로 답한다. 그림을 안 봤다고 사과하지 않는다. 태그는 이름만 말한다: 「「절댓값」 태그가 붙어 있어요」(「절댓값 조건이 더해진 문제」처럼 풀어 쓰지 않는다).
+- **이미지는 마지막이다.** 찾기·고르기·비교·추천은 단원·난이도·정답 유형·태그·관계로 답한다. 그림을 안 봤다고 사과하지 않는다. 태그는 이름만 말한다: 「「절댓값」 태그가 붙어 있어요」(풀어 쓰지 않는다).
 - **"보여줘"** 는 `cell_image_link`(말한 문항만. 수를 말하지 않으면 5문항, 10문항이 넘으면 어느 것부터 볼지 묻는다. 해설은 `parts` 에 `explanation`). 링크를 만들어도 Claude 는 내용을 모른다. 주소와 만료를 그대로 알린다: 한 장이면 5분·5회, 여러 장이면 10분·장마다 3회. 직접 열거나 내려받지 않는다.
 - **"읽어줘"·"무슨 문제야"** 는 `cell_image`. 한 요청에 **4장까지**(지문·해설도 센다), 더 필요하면 읽은 데까지 답하고 이어서 볼지 묻는다. 묻지 않았는데 Claude 가 스스로 읽는 것은 저장된 정보만으로는 고를 수 없을 때 **2장까지**. 하나씩 부르고, 읽은 문항은 다시 부르지 않고, `budgetRemainingToday` 가 모자라면 멈춘다.
 - 문제지에 실린 모습을 원하면 `paperId` 를 넣는다. 거절되면 지금 문항으로 몰래 바꾸지 않는다.
