@@ -1,6 +1,6 @@
 ---
 name: paper-edit
-description: 수학비서 문제지 만들기와 고치기 — "문제지 만들어줘", "이차함수 쉬운 거 3개 어려운 거 2개 담아줘", "지난번처럼 만들어줘", "비슷한 시험지 3벌", "5번 문제 다른 걸로 바꿔줘", "3번이랑 7번 빼줘", "총점 100점으로 배점 맞춰줘", "문제지 복사해줘", "출제해줘". 문항을 골라 보여 주고, 허락받은 것만 바꾼다.
+description: 수학비서 문제지 만들기와 고치기 — "문제지 만들어줘", "이차함수 쉬운 거 3개 어려운 거 2개 담아줘", "이 문제지에 넣을 만한 문제 추천해줘", "지난번처럼 만들어줘", "비슷한 시험지 3벌", "5번 문제 다른 걸로 바꿔줘", "3번이랑 7번 빼줘", "총점 100점으로 배점 맞춰줘", "문제지 복사해줘", "출제해줘". 문항을 골라 보여 주고, 허락받은 것만 바꾼다.
 allowed-tools: Read(/${CLAUDE_SKILL_DIR}/references/**), mcp__plugin_mathsecr_api__folder_list, mcp__plugin_mathsecr_api__mypaper_cells_pick, mcp__plugin_mathsecr_api__mypaper_list, mcp__plugin_mathsecr_api__mypaper_detail, mcp__plugin_mathsecr_api__mypaper_cells, mcp__plugin_mathsecr_api__mypaper_scores, mcp__plugin_mathsecr_api__curriculum_list, mcp__plugin_mathsecr_api__chapter_tree, mcp__plugin_mathsecr_api__cell_tag_search, mcp__plugin_mathsecr_api__cell_count, mcp__plugin_mathsecr_api__cell_search, mcp__plugin_mathsecr_api__similar_cells, mcp__plugin_mathsecr_api__similar_search_setting, mcp__plugin_mathsecr_api__cell_detail, mcp__plugin_mathsecr_api__cell_image, mcp__plugin_mathsecr_api__cell_image_link, mcp__plugin_mathsecr_api__mydb_list, mcp__plugin_mathsecr_api__mydb_cells
 ---
 
