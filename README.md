@@ -88,4 +88,4 @@ claude.ai 에 수학비서 커넥터를 따로 추가해 두었다면 Claude Cod
 
 - 이메일: [contact@postdemy.com](mailto:contact@postdemy.com)
 - 웹: https://www.mathsecr.com
-- 운영: Postdemy Co., Ltd.
+- 운영: 포스트데미(Postdemy Co., Ltd.)

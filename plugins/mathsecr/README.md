@@ -57,4 +57,4 @@
 
 - 이메일: [contact@postdemy.com](mailto:contact@postdemy.com)
 - 웹: https://www.mathsecr.com
-- 운영: Postdemy Co., Ltd.
+- 운영: 포스트데미(Postdemy Co., Ltd.)

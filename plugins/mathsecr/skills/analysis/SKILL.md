@@ -24,7 +24,7 @@ allowed-tools: Read(/${CLAUDE_SKILL_DIR}/references/**), mcp__plugin_mathsecr_ap
 | 교체·대체 문항 추천 | [replacement-recommend.md](references/replacement-recommend.md) |
 | 새로 만든 문제의 난이도, 목표 난이도에 맞는지 | [difficulty-estimate.md](references/difficulty-estimate.md) |
 
-한 문항의 조건·풀이 부담만 물으면 레시피 없이 `cell_detail` 1회 뒤 이미지(조건은 문제, 풀이 부담은 해설)를 읽고, 읽지 못하면 저장된 난이도·단원을 적는다(그 값으로 부담이 크다·작다고 하지 않는다). 레시피·에이전트 얘기는 안 쓴다. 더 쉬운·어려운 문항 찾기는 `questions` 스킬로 한다.
+한 문항의 조건·풀이 부담만 물으면 레시피 없이 `cell_detail` 1회 뒤 이미지(조건은 문제, 풀이 부담은 해설)를 읽고, 읽지 못하면 저장된 난이도·단원을 적는다(그 값으로 부담이 크다·작다고 하지 않는다). 레시피 얘기는 안 쓴다. 더 쉬운·어려운 문항 찾기는 `questions` 스킬로 한다.
 
 ## 문제지가 있는 분석
 
