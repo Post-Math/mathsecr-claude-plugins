@@ -82,3 +82,10 @@ claude.ai 에 수학비서 커넥터를 따로 추가해 두었다면 Claude Cod
 - 로그인은 수학비서(mathsecr.com) 계정으로 하며, Claude 에는 수학비서 비밀번호나 로그인 토큰이 전달되지 않습니다.
 - 학생 개인정보(이름·답안·점수·명단)는 제공하지 않습니다.
 - 자료·폴더 이름과 문항에 붙인 메모·링크는 요청하신 일에 필요할 때 Claude 로 전달됩니다. 여기에 학생 이름을 넣지 않기를 권합니다.
+- 자세한 내용은 [수학비서 개인정보처리방침](https://mathsecr.com/terms/privacy)에 있습니다.
+
+## 문의
+
+- 이메일: [contact@postdemy.com](mailto:contact@postdemy.com)
+- 웹: https://www.mathsecr.com
+- 운영: Postdemy Co., Ltd.
